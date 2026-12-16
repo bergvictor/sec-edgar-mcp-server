@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bergvictor/sec-edgar-mcp-server",
+  "title": "SEC EDGAR MCP Server",
+  "description": "Query SEC EDGAR Form 4 insider trades, 13F holdings, 8-K events, and Form D filings.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/bergvictor/sec-edgar-mcp-server",
+    "source": "github",
+    "id": "1499456697"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/bergvictor/sec-edgar-mcp-server:0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SEC_USER_AGENT",
+          "description": "Optional SEC EDGAR contact User-Agent header (AppName contact@domain.com).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
