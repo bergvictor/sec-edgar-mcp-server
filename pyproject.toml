@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sec-edgar-mcp-server"
+version = "0.1.0"
+description = "Standalone MIT MCP server for querying SEC EDGAR Form 4 insider trades, 13F holdings, 8-K events, and Form D filings."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Victor Berg" }]
+keywords = [
+  "mcp",
+  "mcp-server",
+  "model-context-protocol",
+  "sec-edgar",
+  "sec-filings",
+  "form-4",
+  "form-13f",
+  "form-8k",
+  "form-d",
+  "fintech",
+  "quant",
+  "finance",
+]
+dependencies = [
+  "mcp>=2.0.0,<3",
+  "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.urls]
+Repository = "https://github.com/bergvictor/sec-edgar-mcp-server"
+Issues = "https://github.com/bergvictor/sec-edgar-mcp-server/issues"
+
+[project.scripts]
+sec-edgar-mcp = "sec_edgar_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sec_edgar_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
