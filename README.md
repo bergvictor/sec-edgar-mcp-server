@@ -98,6 +98,9 @@ python -m venv .venv
 
 [MIT](LICENSE)
 
-## Related
+## Related Tools & Guides
 
-For teams needing scheduled Slack or n8n alerts, hosted bulk runs, and persistent `onlyNew` deduplication across these feeds, see [vimplement-tools.pages.dev/sec-edgar-api-alternative](https://vimplement-tools.pages.dev/sec-edgar-api-alternative/).
+- Hosted SEC EDGAR APIs (scheduled bulk runs, Slack/n8n alerts, and `onlyNew` deduplication): [vimplement-tools.pages.dev/sec-edgar-api-alternative](https://vimplement-tools.pages.dev/sec-edgar-api-alternative/)
+- Guide — Form 4 insider buying & 13F holdings tracker (Python, n8n, MCP): [vimplement-tools.pages.dev/guides/sec-form-4-13f-insider-whale-tracker](https://vimplement-tools.pages.dev/guides/sec-form-4-13f-insider-whale-tracker/)
+- Guide — SEC Form D startup funding leads in n8n: [vimplement-tools.pages.dev/guides/sec-form-d-startup-funding-leads-n8n](https://vimplement-tools.pages.dev/guides/sec-form-d-startup-funding-leads-n8n/)
+- Done-for-you 48h async pipeline setup ($299 flat): [vimplement-tools.pages.dev/dfy-setup/?preset=sec](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec)
