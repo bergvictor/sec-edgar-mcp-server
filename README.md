@@ -20,6 +20,17 @@ All tools are read-only, return compact JSON, and clamp `limit` to `1..50`.
 
 Requests are paced at 0.16 seconds between calls (about 6.25 req/s) to remain below the SEC EDGAR fair-access limit of 10 req/s.
 
+## Local `stdio` vs Hosted Cloud (Apify PPE) vs `$299` Turnkey Setup
+
+Use this free MIT server for interactive SEC EDGAR lookups (`<=50` records per call) in Claude or Cursor. When you need unattended cron schedules, stateful `onlyNew` deduplication across filings, bulk CSV/JSON exports, or Slack/Teams/n8n webhook alerts without managing SEC fair-access pacing or state:
+
+| Option | Pricing | What You Get |
+| --- | --- | --- |
+| **Local `stdio` MCP (this repo)** | `$0` (MIT, zero keys) | Interactive Form 4, 13F, 8-K & Form D lookups inside Claude Desktop, Cursor, or Claude Code (manual session, `<=50` records/call) |
+| **Hosted Apify PPE Actors** | `$6–$8 / 1,000` (`$5/mo` free Apify credit, `$0` idle) | [SEC Form 4 Insider Trading (`$6/1k`)](https://apify.com/vimplement/sec-form-4-insider-trading-api) · [SEC Form 13F Hedge Fund Holdings (`$6/1k`)](https://apify.com/vimplement/sec-form-13f-hedge-fund-holdings-api) · [SEC Form 8-K Material Events (`$6/1k`)](https://apify.com/vimplement/sec-form-8k-material-events-api) · [SEC Form D Startup Funding (`$8/1k`)](https://apify.com/vimplement/sec-form-d-startup-funding-leads-api) — cron schedules, `onlyNew` dedup & bulk CSV/JSON |
+| **Live Browser Checkers, Guides & n8n** | `$0` (no signup / MIT JSON) | Checkers: [Form 4](https://vimplement-tools.pages.dev/sec-insider-trades/) · [13F](https://vimplement-tools.pages.dev/sec-13f-holdings/) · [8-K](https://vimplement-tools.pages.dev/sec-8k-events/) · [Form D](https://vimplement-tools.pages.dev/sec-form-d-lookup/) · Guides: [Form 4 & 13F Whale Tracker](https://vimplement-tools.pages.dev/guides/sec-form-4-13f-insider-whale-tracker/) · [8-K Item 1.05 Cyber Webhook](https://vimplement-tools.pages.dev/guides/sec-form-8k-item-1-05-cyber-alert-webhook/) · [n8n Workflows #10, #15, #16 & #19](https://vimplement-tools.pages.dev/n8n-templates/) |
+| **Done-For-You 48h Async Setup** | `$299` flat (`$0` retainer) | [Wire SEC Form 4, 13F, 8-K, or Form D alerts into Slack, Teams, HubSpot, Sheets, or n8n in 48h](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec) |
+
 ## Installation
 
 Run directly with `uvx`:
@@ -100,7 +111,6 @@ python -m venv .venv
 
 ## Related Tools & Guides
 
-- Hosted SEC EDGAR APIs (scheduled bulk runs, Slack/n8n alerts, and `onlyNew` deduplication): [vimplement-tools.pages.dev/sec-edgar-api-alternative](https://vimplement-tools.pages.dev/sec-edgar-api-alternative/)
-- Guide — Form 4 insider buying & 13F holdings tracker (Python, n8n, MCP): [vimplement-tools.pages.dev/guides/sec-form-4-13f-insider-whale-tracker](https://vimplement-tools.pages.dev/guides/sec-form-4-13f-insider-whale-tracker/)
+- SEC EDGAR API pricing comparison vs `$49–$299/mo` incumbents: [vimplement-tools.pages.dev/sec-edgar-api-alternative](https://vimplement-tools.pages.dev/sec-edgar-api-alternative/)
 - Guide — SEC Form D startup funding leads in n8n: [vimplement-tools.pages.dev/guides/sec-form-d-startup-funding-leads-n8n](https://vimplement-tools.pages.dev/guides/sec-form-d-startup-funding-leads-n8n/)
-- Done-for-you 48h async pipeline setup ($299 flat): [vimplement-tools.pages.dev/dfy-setup/?preset=sec](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec)
+- Full 22-tool hosted MCP toolkit: [github.com/bergvictor/vimplement-mcp-toolkit](https://github.com/bergvictor/vimplement-mcp-toolkit)
