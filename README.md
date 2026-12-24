@@ -20,21 +20,21 @@ All tools are read-only, return compact JSON, and clamp `limit` to `1..50`.
 
 Requests are paced at 0.16 seconds between calls (about 6.25 req/s) to remain below the SEC EDGAR fair-access limit of 10 req/s.
 
-## Local `stdio` vs Hosted Cloud (Apify PPE) vs `$299` Turnkey Setup
+## Local `stdio` vs Hosted Remote MCP, x402, Apify & Automation Packages
 
 Use this free MIT server for interactive SEC EDGAR lookups (`<=50` records per call) in Claude or Cursor. When you need unattended cron schedules, stateful `onlyNew` deduplication across filings, bulk CSV/JSON exports, or Slack/Teams/n8n webhook alerts without managing SEC fair-access pacing or state:
 
 | Option | Pricing | What You Get |
 | --- | --- | --- |
 | **Local `stdio` MCP (this repo)** | `$0` (MIT, zero keys) | Interactive Form 4, 13F, 8-K & Form D lookups inside Claude Desktop, Cursor, or Claude Code (manual session, `<=50` records/call) |
-| **Zero-Install Remote MCP & x402 (Base USDC)** | `$0` MCP preview · `$0.01/call` Base USDC (`eip155:8453`, zero API key) | Streamable HTTP MCP at [vimplement-tools.pages.dev/api/mcp](https://vimplement-tools.pages.dev/api/mcp) · Pay-per-call bulk JSON: [`/api/x402/sec-insider`](https://vimplement-tools.pages.dev/api/x402/sec-insider) (`$0.01`), [`/api/x402/sec-8k`](https://vimplement-tools.pages.dev/api/x402/sec-8k) (`$0.01`), [`/api/x402/sec-13f`](https://vimplement-tools.pages.dev/api/x402/sec-13f) (`$0.01`), [`/api/x402/sec-form-d`](https://vimplement-tools.pages.dev/api/x402/sec-form-d) (`$0.01`) · [x402 Docs](https://vimplement-tools.pages.dev/x402/) · [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402) |
-| **Hosted Apify PPE Actors** | `$6–$8 / 1,000` (`$5/mo` free Apify credit, `$0` idle) | [SEC Form 4 Insider Trading (`$6/1k`)](https://apify.com/vimplement/sec-form-4-insider-trading-api) · [SEC Form 13F Hedge Fund Holdings (`$6/1k`)](https://apify.com/vimplement/sec-form-13f-hedge-fund-holdings-api) · [SEC Form 8-K Material Events (`$6/1k`)](https://apify.com/vimplement/sec-form-8k-material-events-api) · [SEC Form D Startup Funding (`$8/1k`)](https://apify.com/vimplement/sec-form-d-startup-funding-leads-api) — cron schedules, `onlyNew` dedup & bulk CSV/JSON |
+| **Zero-Auth Instant Remote MCP & x402 (Base USDC)** | `$0` MCP preview · `$0.005–$0.01/call` Base USDC (`eip155:8453`, zero API key) | **15 live hosted tools** (Healthy on Glama & Official MCP Registry `v1.24.0`) at [vimplement-tools.pages.dev/api/mcp](https://vimplement-tools.pages.dev/api/mcp) ([Quickstart](https://vimplement-tools.pages.dev/mcp-server/)) · **15 x402 endpoints** (OpenAPI 3.0.3): [`/api/x402/sec-insider`](https://vimplement-tools.pages.dev/api/x402/sec-insider) (`$0.01`), [`/api/x402/sec-8k`](https://vimplement-tools.pages.dev/api/x402/sec-8k) (`$0.01`), [`/api/x402/sec-13f`](https://vimplement-tools.pages.dev/api/x402/sec-13f) (`$0.01`), [`/api/x402/sec-form-d`](https://vimplement-tools.pages.dev/api/x402/sec-form-d) (`$0.01`) · [x402 Docs](https://vimplement-tools.pages.dev/x402/) · [OpenAPI 3.0.3](https://vimplement-tools.pages.dev/api/x402/openapi.json) · [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402) |
+| **Hosted Apify PPE Actors** | `$3–$4 / 1,000` (Gold `-40%` · `$0.00005` start · `$5/mo` free credit, `$0` idle) | [SEC Form 4 Insider Trading (`$3.50/1k`, Gold `$2.10`)](https://apify.com/vimplement/sec-form-4-insider-trading-api) · [SEC Form 13F Hedge Fund Holdings (`$3/1k`, Gold `$1.80`)](https://apify.com/vimplement/sec-form-13f-hedge-fund-holdings-api) · [SEC Form 8-K Material Events (`$3/1k`, Gold `$1.80`)](https://apify.com/vimplement/sec-form-8k-material-events-api) · [SEC Form D Startup Funding (`$4/1k`, Gold `$2.40`)](https://apify.com/vimplement/sec-form-d-startup-funding-leads-api) — cron schedules, `onlyNew` dedup & bulk CSV/JSON |
 | **Live Browser Checkers, Guides & n8n** | `$0` (no signup / MIT JSON) | Checkers: [Form 4](https://vimplement-tools.pages.dev/sec-insider-trades/) · [13F](https://vimplement-tools.pages.dev/sec-13f-holdings/) · [8-K](https://vimplement-tools.pages.dev/sec-8k-events/) · [Form D](https://vimplement-tools.pages.dev/sec-form-d-lookup/) · Guides: [Form 4 & 13F Whale Tracker](https://vimplement-tools.pages.dev/guides/sec-form-4-13f-insider-whale-tracker/) · [8-K Item 1.05 Cyber Webhook](https://vimplement-tools.pages.dev/guides/sec-form-8k-item-1-05-cyber-alert-webhook/) · [n8n Workflows #10, #15, #16 & #19](https://vimplement-tools.pages.dev/n8n-templates/) |
-| **Done-For-You 48h Async Setup** | `$299` flat (`$0` retainer) | [Wire SEC Form 4, 13F, 8-K, or Form D alerts into Slack, Teams, HubSpot, Sheets, or n8n in 48h](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec) |
+| **Done-For-You 48-Hour Automation Packages** | `$499–$1,499` fixed (`$299` single-pipeline starter, `$0` retainer) | [Done-For-You 48-Hour n8n / Slack / CRM Automation Packages](https://vimplement-tools.pages.dev/automation-packages/) · [SEC EDGAR quick setup (`$299`) into Slack, Teams, HubSpot, Sheets, or n8n](https://vimplement-tools.pages.dev/dfy-setup/?preset=sec) |
 
-### Zero-Install Remote MCP & x402 Base USDC Pay-Per-Call
+### Zero-Auth Instant Remote MCP (`15` Live Tools) & x402 Base USDC Pay-Per-Call
 
-Skip local `uvx`/Python installs by connecting directly to the hosted Streamable HTTP MCP server (zero API key required):
+Skip local `uvx`/Python installs by connecting directly to our hosted **15-tool Streamable HTTP Remote MCP** (Healthy on Glama & Official MCP Registry `v1.24.0`, zero API key required — see [MCP Server Quickstart](https://vimplement-tools.pages.dev/mcp-server/)):
 
 ```bash
 claude mcp add --transport http vimplement-live https://vimplement-tools.pages.dev/api/mcp
@@ -42,7 +42,7 @@ claude mcp add --transport http vimplement-live https://vimplement-tools.pages.d
 
 Cursor / Claude Desktop `mcp.json`: `{"mcpServers": {"vimplement-live": {"url": "https://vimplement-tools.pages.dev/api/mcp"}}}`
 
-For direct pay-per-call bulk JSON on Base Mainnet USDC (`eip155:8453`, zero accounts or API keys): [`/api/x402/sec-insider`](https://vimplement-tools.pages.dev/api/x402/sec-insider) (`$0.01`, up to 75 filings), [`/api/x402/sec-8k`](https://vimplement-tools.pages.dev/api/x402/sec-8k) (`$0.01`, up to 75 filings), [`/api/x402/sec-13f`](https://vimplement-tools.pages.dev/api/x402/sec-13f) (`$0.01`, up to 100 holdings), and [`/api/x402/sec-form-d`](https://vimplement-tools.pages.dev/api/x402/sec-form-d) (`$0.01`, up to 15 filings) — see [x402 Docs](https://vimplement-tools.pages.dev/x402/) and [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402).
+For direct pay-per-call bulk JSON on Base Mainnet USDC (`eip155:8453`, **15 endpoints**, `$0.005–$0.01/call`, zero accounts or API keys): [`/api/x402/sec-insider`](https://vimplement-tools.pages.dev/api/x402/sec-insider) (`$0.01`, up to 75 filings), [`/api/x402/sec-8k`](https://vimplement-tools.pages.dev/api/x402/sec-8k) (`$0.01`, up to 75 filings), [`/api/x402/sec-13f`](https://vimplement-tools.pages.dev/api/x402/sec-13f) (`$0.01`, up to 100 holdings), and [`/api/x402/sec-form-d`](https://vimplement-tools.pages.dev/api/x402/sec-form-d) (`$0.01`, up to 15 filings) — see [x402 Docs](https://vimplement-tools.pages.dev/x402/), [OpenAPI 3.0.3 Spec](https://vimplement-tools.pages.dev/api/x402/openapi.json), and [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402).
 
 ## Installation
 
@@ -126,4 +126,5 @@ python -m venv .venv
 
 - SEC EDGAR API pricing comparison vs `$49–$299/mo` incumbents: [vimplement-tools.pages.dev/sec-edgar-api-alternative](https://vimplement-tools.pages.dev/sec-edgar-api-alternative/)
 - Guide — SEC Form D startup funding leads in n8n: [vimplement-tools.pages.dev/guides/sec-form-d-startup-funding-leads-n8n](https://vimplement-tools.pages.dev/guides/sec-form-d-startup-funding-leads-n8n/)
-- Full 22-tool hosted MCP toolkit: [github.com/bergvictor/vimplement-mcp-toolkit](https://github.com/bergvictor/vimplement-mcp-toolkit)
+- Done-For-You 48-Hour n8n / Slack / CRM Automation Packages (`$499–$1,499`): [vimplement-tools.pages.dev/automation-packages](https://vimplement-tools.pages.dev/automation-packages/)
+- Zero-Auth 15-tool Remote MCP Quickstart & 22-tool hosted MCP toolkit (`v1.24.0` on Official MCP Registry & Glama): [vimplement-tools.pages.dev/mcp-server](https://vimplement-tools.pages.dev/mcp-server/) · [github.com/bergvictor/vimplement-mcp-toolkit](https://github.com/bergvictor/vimplement-mcp-toolkit)
