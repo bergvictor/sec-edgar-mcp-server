@@ -2,6 +2,16 @@
 
 Standalone, MIT-licensed Model Context Protocol (MCP) server for querying official US SEC EDGAR endpoints directly over `stdio`. No API keys are required.
 
+## Instant Hosted Cloud Access (Zero Local Setup)
+
+Skip local `uvx`/Python setup — query SEC Form 4, 8-K, 13F & Form D filings directly over hosted MCP, pay per call in Base USDC with no API key, or run scheduled SEC EDGAR delta alerts with Card/PayPal:
+
+| Access Mode | Pricing & Billing | Direct Live Endpoints |
+| --- | --- | --- |
+| **Free Preview Remote MCP** | **`$0`** (zero auth, zero install) | [`vimplement-tools.pages.dev/api/mcp`](https://vimplement-tools.pages.dev/api/mcp) — `15` zero-auth tools + `x402_bulk_data_query` |
+| **Pure Pay-Per-Call x402 MCP / REST** | **`$0.005–$0.01 / call`** (Base USDC, no API key) | [`vimplement-tools.pages.dev/api/x402/mcp`](https://vimplement-tools.pages.dev/api/x402/mcp) · [`vimplement-tools.pages.dev/x402/`](https://vimplement-tools.pages.dev/x402/) (25 PaidByBots-verified Base USDC endpoints incl. [`/api/x402/sec-insider`](https://vimplement-tools.pages.dev/api/x402/sec-insider), [`/api/x402/sec-8k`](https://vimplement-tools.pages.dev/api/x402/sec-8k), [`/api/x402/sec-13f`](https://vimplement-tools.pages.dev/api/x402/sec-13f), [`/api/x402/sec-form-d`](https://vimplement-tools.pages.dev/api/x402/sec-form-d)) |
+| **Managed Bulk API on Apify Store** | **`$3–$4 / 1k`** (`$1–$4/1k` suite, Card/PayPal live) | [SEC Form 4 Insider Trading](https://apify.com/vimplement/sec-form-4-insider-trading-api) · [SEC Form 13F Hedge Fund Holdings](https://apify.com/vimplement/sec-form-13f-hedge-fund-holdings-api) · [SEC Form 8-K Material Events](https://apify.com/vimplement/sec-form-8k-material-events-api) · [SEC Form D Startup Funding](https://apify.com/vimplement/sec-form-d-startup-funding-leads-api) |
+
 ## Tools
 
 | Tool | Parameters | Defaults | Official Source |
